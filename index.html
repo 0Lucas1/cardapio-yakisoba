@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yakisoba Wok &amp; Fogo — Cardápio Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #140f0c;
+      --bg-card: #1a130f;
+      --bg-elevated: #231914;
+      --text-main: #fbf5ee;
+      --text-muted: #b9a797;
+      --accent-flame: #e04826;
+      --accent-flame-hover: #c63819;
+      --accent-sesame: #e5a93c;
+      --accent-scallion: #4f9d69;
+      --border-subtle: rgba(251, 245, 238, 0.1);
+      --border-active: rgba(229, 169, 60, 0.65);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 90px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(20, 15, 12, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 20px;
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-flame), var(--accent-sesame));
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 18px rgba(224, 72, 38, 0.35);
+    }
+
+    .brand-title {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--accent-sesame);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot-live {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-scallion);
+      display: inline-block;
+    }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--accent-flame), #c93717);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(224, 72, 38, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .cart-trigger:hover { transform: translateY(-1px); }
+
+    .cart-badge {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+    }
+
+    /* Hero Banner */
+    .hero {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+
+    .hero-box {
+      background:
+        radial-gradient(circle at 85% 25%, rgba(224, 72, 38, 0.32), transparent 55%),
+        radial-gradient(circle at 15% 85%, rgba(229, 169, 60, 0.18), transparent 50%),
+        var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .hero-box h1 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .hero-box h1 span { color: var(--accent-sesame); }
+
+    .hero-box p {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      max-width: 540px;
+    }
+
+    .coupon-pill {
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px dashed var(--accent-sesame);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .coupon-pill small {
+      display: block;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+    }
+
+    .coupon-pill strong {
+      color: var(--accent-sesame);
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+    }
+
+    /* Controls: Search + Filters */
+    .controls {
+      max-width: 1120px;
+      margin: 20px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 240px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--border-active); }
+
+    .tag-filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: rgba(229, 169, 60, 0.16);
+      border-color: var(--accent-sesame);
+      color: var(--accent-sesame);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 9px 16px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-flame);
+      border-color: var(--accent-flame);
+      color: #fff;
+    }
+
+    /* Menu Grid */
+    .menu-container {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 20px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(229, 169, 60, 0.35);
+      transform: translateY(-2px);
+    }
+
+    .card-top {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .dish-art {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, #2b1d15, #18100c);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge-popular { background: rgba(224, 72, 38, 0.2); color: #ff8c73; }
+    .badge-veg { background: rgba(79, 157, 105, 0.2); color: #9be0b2; }
+    .badge-spicy { background: rgba(229, 169, 60, 0.2); color: #f7d58b; }
+
+    .card h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .size-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg-dark);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .size-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 8px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .size-btn.active {
+      background: var(--bg-elevated);
+      color: var(--accent-sesame);
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .price small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    .btn-add {
+      background: var(--bg-elevated);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      color: var(--accent-sesame);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-add:hover {
+      background: var(--accent-flame);
+      border-color: var(--accent-flame);
+      color: #fff;
+    }
+
+    /* Modals & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay.open { display: flex; }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 24px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-header h3 {
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 1.3rem;
+    }
+
+    .close-btn {
+      background: var(--bg-elevated);
+      border: none;
+      color: var(--text-main);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 1.1rem;
+    }
+
+    .option-group {
+      margin: 16px 0;
+    }
+
+    .option-group h4 {
+      font-size: 0.85rem;
+      color: var(--accent-sesame);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+    }
+
+    .option-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--bg-elevated);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .option-item input {
+      accent-color: var(--accent-flame);
+      width: 16px;
+      height: 16px;
+    }
+
+    textarea {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-main);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      min-height: 68px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--accent-flame), #c93717);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px;
+      font-weight: 700;
+      font-size: 0.98rem;
+      cursor: pointer;
+      margin-top: 12px;
+    }
+
+    /* Cart Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.72);
+      z-index: 70;
+      display: none;
+      justify-content: flex-end;
+    }
+
+    .drawer-overlay.open { display: flex; }
+
+    .drawer {
+      background: var(--bg-card);
+      width: 100%;
+      max-width: 420px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 22px;
+      border-left: 1px solid var(--border-subtle);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      background: var(--bg-elevated);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-dark);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .coupon-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .coupon-row input {
+      flex: 1;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 9px 12px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    .coupon-row button {
+      background: var(--bg-elevated);
+      border: 1px solid var(--accent-sesame);
+      color: var(--accent-sesame);
+      padding: 0 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .totals {
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .totals .grand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-sesame);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+
+    .row-between { display: flex; justify-content: space-between; }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 40px 16px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">🍜</div>
+        <div>
+          <div class="brand-title">Yakisoba Wok &amp; Fogo</div>
+          <div class="brand-sub"><span class="dot-live"></span> Aberto agora • 30–45 min</div>
+        </div>
+      </div>
+      <button class="cart-trigger" id="openCartBtn">
+        <span>🛒 Sacola</span>
+        <span class="cart-badge" id="cartCount">0</span>
+        <span id="headerTotal">R$ 0,00</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-box">
+      <div>
+        <h1>Feito na hora no <span>Wok</span> em alta chama.</h1>
+        <p>Escolha seu yakisoba favorito, personalize a massa e os extras e finalize seu pedido em segundos.</p>
+      </div>
+      <div class="coupon-pill">
+        <small>CUPOM DE 10% OFF</small>
+        <strong>WOK10</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="search-row">
+      <input type="text" class="search-input" id="searchInput" placeholder="Buscar prato ou ingrediente (ex: camarão, shimeji, frango)..." />
+    </div>
+    <div class="tag-filters">
+      <button class="chip active" data-tag="all">Todos</button>
+      <button class="chip" data-tag="popular">🔥 Mais Pedidos</button>
+      <button class="chip" data-tag="veg">🥬 Vegetariano / Vegano</button>
+      <button class="chip" data-tag="spicy">🌶️ Picante</button>
+    </div>
+    <div class="tabs" id="categoryTabs">
+      <button class="tab-btn active" data-cat="todos">Cardápio Completo</button>
+      <button class="tab-btn" data-cat="classicos">Yakisobas Clássicos</button>
+      <button class="tab-btn" data-cat="especiais">Especiais da Casa</button>
+      <button class="tab-btn" data-cat="entradas">Entradas &amp; Guiozas</button>
+      <button class="tab-btn" data-cat="bebidas">Bebidas &amp; Sobremesas</button>
+    </div>
+  </section>
+
+  <main class="menu-container">
+    <div class="menu-grid" id="menuGrid"></div>
+  </main>
+
+  <!-- Modal de Personalização -->
+  <div class="overlay" id="customModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalDishName">Personalizar Prato</h3>
+        <button class="close-btn" id="closeCustomModal">✕</button>
+      </div>
+      <p id="modalDishDesc" style="color: var(--text-muted); font-size: 0.88rem;"></p>
+
+      <div class="option-group" id="noodleGroup">
+        <h4>Escolha a Massa</h4>
+        <label class="option-item">
+          <span>Massa Tradicional Oriental</span>
+          <input type="radio" name="noodle" value="Massa Tradicional" checked />
+        </label>
+        <label class="option-item">
+          <span>Massa Integral Artesanal (+R$ 3,00)</span>
+          <input type="radio" name="noodle" value="Massa Integral" data-extra="3" />
+        </label>
+        <label class="option-item">
+          <span>Bifum — Macarrão de Arroz sem Glúten (+R$ 4,00)</span>
+          <input type="radio" name="noodle" value="Bifum sem Glúten" data-extra="4" />
+        </label>
+      </div>
+
+      <div class="option-group" id="extrasGroup">
+        <h4>Adicionais no Wok</h4>
+        <label class="option-item">
+          <span>Porção extra de Shimeji na manteiga (+R$ 8,00)</span>
+          <input type="checkbox" value="Extra Shimeji" data-extra="8" />
+        </label>
+        <label class="option-item">
+          <span>Camarões salteados (+R$ 12,00)</span>
+          <input type="checkbox" value="Extra Camarão" data-extra="12" />
+        </label>
+        <label class="option-item">
+          <span>Gergelim torrado &amp; cebolinha extra (Grátis)</span>
+          <input type="checkbox" value="Gergelim e Cebolinha" data-extra="0" />
+        </label>
+      </div>
+
+      <div class="option-group">
+        <h4>Observações para a cozinha</h4>
+        <textarea id="obsInput" placeholder="Ex: sem cebola, pouco shoyu, mandar hashi extra..."></textarea>
+      </div>
+
+      <button class="btn-primary" id="confirmAddBtn">Adicionar à Sacola</button>
+    </div>
+  </div>
+
+  <!-- Sacola Lateral -->
+  <div class="drawer-overlay" id="cartDrawer">
+    <div class="drawer">
+      <div class="modal-header">
+        <h3>Sua Sacola</h3>
+        <button class="close-btn" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="cart-items" id="cartItemsList"></div>
+
+      <div>
+        <div class="coupon-row">
+          <input type="text" id="couponInput" placeholder="Cupom (ex: WOK10)" />
+          <button id="applyCouponBtn">Aplicar</button>
+        </div>
+        <div id="couponFeedback" style="font-size: 0.8rem; color: var(--accent-scallion); margin-bottom: 8px;"></div>
+
+        <div class="totals">
+          <div class="row-between"><span>Subtotal</span><span id="subtotalVal">R$ 0,00</span></div>
+          <div class="row-between"><span>Taxa de entrega</span><span id="deliveryVal">R$ 6,00</span></div>
+          <div class="row-between" id="discountRow" style="display:none; color: var(--accent-scallion);">
+            <span>Desconto (WOK10)</span><span id="discountVal">- R$ 0,00</span>
+          </div>
+          <div class="grand"><span>Total</span><span id="grandTotalVal">R$ 0,00</span></div>
+        </div>
+
+        <button class="btn-primary" id="checkoutBtn">Finalizar Pedido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pedido Confirmado -->
+  <div class="overlay" id="orderModal">
+    <div class="modal" style="text-align: center;">
+      <div style="font-size: 3rem; margin-bottom: 10px;">🔥🍜</div>
+      <h3 style="font-family: 'Fraunces', serif; font-size: 1.5rem; margin-bottom: 8px;">Pedido enviado para o Wok!</h3>
+      <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 16px;">
+        Nossos chefs já acenderam o fogo. Tempo estimado de entrega: <strong>35 minutos</strong>.
+      </p>
+      <div id="orderSummaryBox" style="background: var(--bg-elevated); padding: 14px; border-radius: 14px; text-align: left; font-size: 0.85rem; margin-bottom: 16px;"></div>
+      <button class="btn-primary" id="closeOrderModal">Fazer novo pedido</button>
+    </div>
+  </div>
+
+  <script>
+    const MENU = [
+      {
+        id: 1,
+        name: "Yakisoba Clássico Misto",
+        category: "classicos",
+        emoji: "🍜",
+        desc: "Tiras de alcatra, peito de frango, brócolis, couve-flor, cenoura, acelga e molho shoyu artesanal.",
+        price400: 34.90,
+        price750: 56.90,
+        hasSizes: true,
+        customizable: true,
+        tags: ["popular"]
+      },
+      {
+        id: 2,
+        name: "Yakisoba de Carne na Chapa",
+        category: "classicos",
+        emoji: "🥩",
+        desc: "Cubos macios de carne bovina selados em fogo alto com legumes crocantes e óleo de gergelim torrado.",
+        price400: 36.90,
+        price750: 59.90,
+        hasSizes: true,
+        customizable: true,
+        tags: []
+      },
+      {
+        id: 3,
+        name: "Yakisoba de Frango Teriyaki",
+        category: "classicos",
+        emoji: "🍗",
+        desc: "Cubos de frango dourados, repolho roxo, cenoura, pimentão e toque levemente adocicado de teriyaki.",
+        price400: 31.90,
+        price750: 51.90,
+        hasSizes: true,
+        customizable: true,
+        tags: []
+      },
+      {
+        id: 4,
+        name: "Yakisoba de Camarão & Lulas",
+        category: "especiais",
+        emoji: "🦐",
+        desc: "Camarões grandes e anéis de lula salteados no alho, gengibre fresco, legumes nobres e molho da casa.",
+        price400: 46.90,
+        price750: 74.90,
+        hasSizes: true,
+        customizable: true,
+        tags: ["popular"]
+      },
+      {
+        id: 5,
+        name: "Yakisoba Shimeji & Shitake (Vegano)",
+        category: "especiais",
+        emoji: "🍄",
+        desc: "Mix generoso de cogumelos frescos salteados no shoyu leve, brócolis, acelga e gergelim.",
+        price400: 35.90,
+        price750: 57.90,
+        hasSizes: true,
+        customizable: true,
+        tags: ["veg", "popular"]
+      },
+      {
+        id: 6,
+        name: "Yakisoba Vulcão Picante",
+        category: "especiais",
+        emoji: "🌶️",
+        desc: "Carne suína fatiada, pimenta sriracha artesanal, alho crocante, cebolinha e legumes no wok.",
+        price400: 37.90,
+        price750: 61.90,
+        hasSizes: true,
+        customizable: true,
+        tags: ["spicy"]
+      },
+      {
+        id: 7,
+        name: "Guioza Suíno Grelhado (6 un.)",
+        category: "entradas",
+        emoji: "🥟",
+        desc: "Pastéis orientais selados na chapa e cozidos no vapor, acompanhados de molho ponzu.",
+        price400: 22.90,
+        hasSizes: false,
+        customizable: false,
+        tags: ["popular"]
+      },
+      {
+        id: 8,
+        name: "Harumaki de Legumes (4 un.)",
+        category: "entradas",
+        emoji: "🥢",
+        desc: "Rolinhos primavera super crocantes recheados com repolho, cenoura e broto de feijão.",
+        price400: 19.90,
+        hasSizes: false,
+        customizable: false,
+        tags: ["veg"]
+      },
+      {
+        id: 9,
+        name: "Chá Gelado de Pêssego & Gengibre",
+        category: "bebidas",
+        emoji: "🍹",
+        desc: "Garrafa 400ml preparado diariamente na casa com infusão natural.",
+        price400: 11.90,
+        hasSizes: false,
+        customizable: false,
+        tags: ["veg"]
+      },
+      {
+        id: 10,
+        name: "Banana Caramelada com Gergelim",
+        category: "bebidas",
+        emoji: "🍌",
+        desc: "4 unidades envoltas em calda crocante de caramelo e salpicadas com gergelim branco.",
+        price400: 16.90,
+        hasSizes: false,
+        customizable: false,
+        tags: ["veg"]
+      }
+    ];
+
+    let activeCategory = "todos";
+    let activeTag = "all";
+    let searchQuery = "";
+    const selectedSizes = {};
+    let cart = [];
+    let couponApplied = false;
+    let currentModalDish = null;
+
+    const formatBRL = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const filtered = MENU.filter((item) => {
+        const matchCat = activeCategory === "todos" || item.category === activeCategory;
+        const matchTag = activeTag === "all" || item.tags.includes(activeTag);
+        const matchSearch =
+          item.name.toLowerCase().includes(searchQuery) ||
+          item.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchTag && matchSearch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;">Nenhum prato encontrado com esses filtros.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item) => {
+        const size = selectedSizes[item.id] || "400g";
+        const price = item.hasSizes && size === "750g" ? item.price750 : item.price400;
+
+        const badgesHtml = item.tags.map((t) => {
+          if (t === "popular") return `<span class="badge badge-popular">Mais Pedido</span>`;
+          if (t === "veg") return `<span class="badge badge-veg">Veg</span>`;
+          if (t === "spicy") return `<span class="badge badge-spicy">Picante</span>`;
+          return "";
+        }).join("");
+
+        const sizeSelector = item.hasSizes ? `
+          <div class="size-toggle">
+            <button class="size-btn ${size === "400g" ? "active" : ""}" onclick="setSize(${item.id}, '400g')">Individual 400g</button>
+            <button class="size-btn ${size === "750g" ? "active" : ""}" onclick="setSize(${item.id}, '750g')">Família 750g</button>
+          </div>
+        ` : "";
+
+        return `
+          <article class="card">
+            <div>
+              <div class="card-top">
+                <div class="dish-art">${item.emoji}</div>
+                <div>
+                  <div class="badges">${badgesHtml}</div>
+                  <h3>${item.name}</h3>
+                  <p>${item.desc}</p>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              ${sizeSelector}
+              <div class="card-footer">
+                <div class="price">
+                  ${formatBRL(price)}
+                  ${item.hasSizes ? `<small>Tamanho ${size}</small>` : ""}
+                </div>
+                <button class="btn-add" onclick="handleAddClick(${item.id})">
+                  ${item.customizable ? "Personalizar +" : "Adicionar +"}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.setSize = (id, size) => {
+      selectedSizes[id] = size;
+      renderMenu();
+    };
+
+    window.handleAddClick = (id) => {
+      const dish = MENU.find((m) => m.id === id);
+      const size = dish.hasSizes ? (selectedSizes[id] || "400g") : "Único";
+      const basePrice = dish.hasSizes && size === "750g" ? dish.price750 : dish.price400;
+
+      if (!dish.customizable) {
+        addToCart({
+          key: `${dish.id}-default`,
+          name: dish.name,
+          details: "",
+          price: basePrice,
+          qty: 1
+        });
+        return;
+      }
+
+      currentModalDish = { dish, size, basePrice };
+      document.getElementById("modalDishName").textContent = `${dish.name} (${size})`;
+      document.getElementById("modalDishDesc").textContent = dish.desc;
+      document.querySelector('input[name="noodle"][value="Massa Tradicional"]').checked = true;
+      document.querySelectorAll('#extrasGroup input[type="checkbox"]').forEach((c) => (c.checked = false));
+      document.getElementById("obsInput").value = "";
+      document.getElementById("customModal").classList.add("open");
+    };
+
+    document.getElementById("confirmAddBtn").addEventListener("click", () => {
+      if (!currentModalDish) return;
+      const { dish, size, basePrice } = currentModalDish;
+
+      const selectedNoodle = document.querySelector('input[name="noodle"]:checked');
+      let extraCost = Number(selectedNoodle.dataset.extra || 0);
+      const detailsList = [`Tam: ${size}`, selectedNoodle.value];
+
+      document.querySelectorAll('#extrasGroup input[type="checkbox"]:checked').forEach((chk) => {
+        extraCost += Number(chk.dataset.extra || 0);
+        detailsList.push(chk.value);
+      });
+
+      const obs = document.getElementById("obsInput").value.trim();
+      if (obs) detailsList.push(`Obs: ${obs}`);
+
+      const details = detailsList.join(" • ");
+      addToCart({
+        key: `${dish.id}-${details}`,
+        name: dish.name,
+        details,
+        price: basePrice + extraCost,
+        qty: 1
+      });
+
+      document.getElementById("customModal").classList.remove("open");
+    });
+
+    function addToCart(item) {
+      const existing = cart.find((c) => c.key === item.key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push(item);
+      }
+      updateCartUI();
+    }
+
+    window.changeQty = (index, delta) => {
+      cart[index].qty += delta;
+      if (cart[index].qty <= 0) cart.splice(index, 1);
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+      const subtotal = cart.reduce((acc, i) => acc + i.price * i.qty, 0);
+      const delivery = subtotal > 0 ? 6.0 : 0;
+      const discount = couponApplied ? subtotal * 0.1 : 0;
+      const grandTotal = Math.max(0, subtotal + delivery - discount);
+
+      document.getElementById("cartCount").textContent = totalItems;
+      document.getElementById("headerTotal").textContent = formatBRL(subtotal);
+      document.getElementById("subtotalVal").textContent = formatBRL(subtotal);
+      document.getElementById("deliveryVal").textContent = formatBRL(delivery);
+
+      const discountRow = document.getElementById("discountRow");
+      if (couponApplied && subtotal > 0) {
+        discountRow.style.display = "flex";
+        document.getElementById("discountVal").textContent = `- ${formatBRL(discount)}`;
+      } else {
+        discountRow.style.display = "none";
+      }
+
+      document.getElementById("grandTotalVal").textContent = formatBRL(grandTotal);
+
+      const list = document.getElementById("cartItemsList");
+      if (!cart.length) {
+        list.innerHTML = `<div class="empty-state">Sua sacola está vazia.<br>Escolha um yakisoba quentinho no cardápio!</div>`;
+        return;
+      }
+
+      list.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <strong style="font-size:0.92rem;">${item.name}</strong>
+            ${item.details ? `<div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${item.details}</div>` : ""}
+            <div style="color:var(--accent-sesame); font-weight:700; font-size:0.88rem; margin-top:4px;">${formatBRL(item.price * item.qty)}</div>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Filters & Search
+    document.querySelectorAll("#categoryTabs .tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#categoryTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCategory = btn.dataset.cat;
+        renderMenu();
+      });
+    });
+
+    document.querySelectorAll(".tag-filters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".tag-filters .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeTag = chip.dataset.tag;
+        renderMenu();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      renderMenu();
+    });
+
+    // Coupon & Drawer events
+    document.getElementById("applyCouponBtn").addEventListener("click", () => {
+      const code = document.getElementById("couponInput").value.trim().toUpperCase();
+      const fb = document.getElementById("couponFeedback");
+      if (code === "WOK10") {
+        couponApplied = true;
+        fb.style.color = "var(--accent-scallion)";
+        fb.textContent = "Cupom WOK10 aplicado! 10% de desconto.";
+      } else {
+        couponApplied = false;
+        fb.style.color = "#ff8c73";
+        fb.textContent = "Cupom inválido. Tente WOK10.";
+      }
+      updateCartUI();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawer").classList.add("open");
+    });
+
+    document.getElementById("closeCartBtn").addEventListener("click", () => {
+      document.getElementById("cartDrawer").classList.remove("open");
+    });
+
+    document.getElementById("closeCustomModal").addEventListener("click", () => {
+      document.getElementById("customModal").classList.remove("open");
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+      if (!cart.length) return;
+      const summary = cart.map((i) => `${i.qty}x ${i.name}`).join("<br>");
+      const total = document.getElementById("grandTotalVal").textContent;
+      document.getElementById("orderSummaryBox").innerHTML = `
+        <strong>Itens do pedido:</strong><br>${summary}<br><br>
+        <strong>Total pago:</strong> ${total}
+      `;
+      document.getElementById("cartDrawer").classList.remove("open");
+      document.getElementById("orderModal").classList.add("open");
+      cart = [];
+      couponApplied = false;
+      updateCartUI();
+    });
+
+    document.getElementById("closeOrderModal").addEventListener("click", () => {
+      document.getElementById("orderModal").classList.remove("open");
+    });
+
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
